@@ -38,6 +38,26 @@ jobs:
             composer-${{ matrix.os || 'ubuntu-latest' }}-${{ matrix.php }}-${{ matrix.laravel }}-
             composer-${{ matrix.os || 'ubuntu-latest' }}-${{ matrix.php }}-
 
+      - name: Set up PHP for isolated development tooling
+        if: ${{ matrix.omit_pint == true }}
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install and audit isolated Pint
+        if: ${{ matrix.omit_pint == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/package-template-pint"
+          mkdir -p "$tool_dir"
+          composer --working-dir="$tool_dir" require --dev "laravel/pint:^1.0" --no-interaction --prefer-dist --no-progress
+          composer --working-dir="$tool_dir" audit --locked --no-interaction
+          printf 'PACKAGE_TEMPLATE_PINT_PHP=%s\n' "$(php -r 'echo PHP_BINARY;')" >> "$GITHUB_ENV"
+          printf 'PACKAGE_TEMPLATE_PINT_PATH=%s\n' "$tool_dir/vendor/bin/pint" >> "$GITHUB_ENV"
+
       - name: Set up PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
         with:
@@ -64,7 +84,7 @@ jobs:
         run: composer validate --strict --no-check-lock
 
       # Pint is a development-only formatter, checked by the separate quality workflow.
-      # Keep the PHP 8.2 runtime matrix installable without installing an unsafe legacy Pint.
+      # Keep the PHP 8.2 runtime matrix installable without installing an incompatible formatter in the runtime dependency tree.
       - name: Isolate incompatible formatter from runtime tests
         if: ${{ matrix.omit_pint == true }}
         run: composer remove --dev laravel/pint --no-update --no-interaction
