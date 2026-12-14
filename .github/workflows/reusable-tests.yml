@@ -63,6 +63,12 @@ jobs:
       - name: Validate Composer package
         run: composer validate --strict --no-check-lock
 
+      # Pint is a development-only formatter, checked by the separate quality workflow.
+      # Keep the PHP 8.2 runtime matrix installable without installing an unsafe legacy Pint.
+      - name: Isolate incompatible formatter from runtime tests
+        if: ${{ matrix.omit_pint == true }}
+        run: composer remove --dev laravel/pint --no-update --no-interaction
+
       - name: Resolve compatibility boundary
         shell: bash
         env:
