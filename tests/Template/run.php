@@ -86,11 +86,12 @@ $assertNotContains = static function (string $root, string $needle, string $path
     }
 };
 $assertPintPasses = static function (string $root, string $path) use ($repo, $fail): void {
-    $pint = $repo.'/vendor/bin/pint';
+    $pint = getenv('PACKAGE_TEMPLATE_PINT_PATH') ?: $repo.'/vendor/bin/pint';
+    $pintPhp = getenv('PACKAGE_TEMPLATE_PINT_PHP') ?: PHP_BINARY;
     if (! is_file($pint)) {
         $fail('Laravel Pint is missing; run composer install before the initializer smoke test.');
     }
-    $command = escapeshellarg(PHP_BINARY).' '.escapeshellarg($pint).' --test --config='.escapeshellarg($root.'/pint.json').' '.escapeshellarg($root.'/'.$path).' 2>&1';
+    $command = escapeshellarg($pintPhp).' '.escapeshellarg($pint).' --test --config='.escapeshellarg($root.'/pint.json').' '.escapeshellarg($root.'/'.$path).' 2>&1';
     exec($command, $output, $code);
     if ($code !== 0) {
         $fail("Generated [{$path}] does not pass Pint:\n".implode("\n", $output));
