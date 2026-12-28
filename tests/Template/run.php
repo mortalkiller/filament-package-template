@@ -104,6 +104,8 @@ if ($code !== 0) {
     $fail($output);
 }
 $assertContains($tmp, '"name": "mortalkiller/filament-example"', 'composer.json');
+$assertContains($tmp, '"php":"8.3"', '.github/workflows/tests.yml');
+$assertNotContains($tmp, '"php":"8.2"', '.github/workflows/tests.yml');
 $assertContains($tmp, 'MortalKiller\\\\FilamentExample\\\\', 'composer.json');
 $assertContains($tmp, "basePath = '/filament-example'", 'docs-site/astro.config.mjs');
 $assertContains($tmp, "title: 'Filament Example'", 'docs-site/astro.config.mjs');
@@ -136,6 +138,9 @@ $assertExists($tmp, 'tests/Unit/PluginTest.php');
 $assertContains($tmp, "return 'filament-example';", 'src/FilamentExamplePlugin.php');
 $assertContains($tmp, "->name('filament-example')", 'src/FilamentExampleServiceProvider.php');
 $composer = json_decode((string) file_get_contents($tmp.'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+if (($composer['require']['php'] ?? null) !== '^8.3') {
+    $fail('Default plugin profile must require PHP ^8.3.');
+}
 if (($composer['require']['filament/filament'] ?? null) !== '^5.8.1') {
     $fail('Default plugin profile has the wrong Filament runtime dependency.');
 }
@@ -246,6 +251,9 @@ foreach ($profiles as $profile => $expectation) {
         $fail("Profile [{$profile}] failed: {$profileOutput}");
     }
     $profileComposer = json_decode((string) file_get_contents($profileRoot.'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+    if (($profileComposer['require']['php'] ?? null) !== '^8.3') {
+        $fail("Profile [{$profile}] must require PHP ^8.3.");
+    }
     if (($profileComposer['require'][$expectation['runtime']] ?? null) !== '^5.8.1') {
         $fail("Profile [{$profile}] has the wrong runtime package.");
     }
