@@ -2,7 +2,7 @@
 
 Canonical repository template for creating and maintaining MortalKiller Filament packages.
 
-> **Template v2:** the `2.x` line adds runtime-aware Filament package profiles, conditional scaffolding and stronger compatibility/security checks. Generated packages still start their own lifecycle on `1.x`; the template major does not determine the package major.
+> **Template v2:** the `2.x` line adds runtime-aware Filament package profiles, conditional scaffolding and stronger compatibility/security checks. It requires PHP 8.3 or later (within PHP 8.x). Generated packages still start their own lifecycle on `1.x`; the template major does not determine the package major.
 
 This repository and the package standard have separate responsibilities:
 

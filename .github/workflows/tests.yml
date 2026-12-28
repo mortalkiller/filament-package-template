@@ -18,7 +18,7 @@ jobs:
     with:
       # Resolve the lowest installable dependencies without bypassing Composer security advisories.
       matrix-json: >-
-        {"include":[{"os":"ubuntu-latest","php":"8.2","laravel":"12.*","testbench":"^10.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"lowest","omit_pint":true},{"os":"ubuntu-latest","php":"8.3","laravel":"12.*","testbench":"^10.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"},{"os":"ubuntu-latest","php":"8.4","laravel":"13.*","testbench":"^11.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"},{"os":"windows-latest","php":"8.4","laravel":"13.*","testbench":"^11.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"},{"os":"ubuntu-latest","php":"8.5","laravel":"13.*","testbench":"^11.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"}]}
+        {"include":[{"os":"ubuntu-latest","php":"8.3","laravel":"12.*","testbench":"^10.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"lowest"},{"os":"ubuntu-latest","php":"8.3","laravel":"12.*","testbench":"^10.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"},{"os":"ubuntu-latest","php":"8.4","laravel":"13.*","testbench":"^11.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"},{"os":"windows-latest","php":"8.4","laravel":"13.*","testbench":"^11.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"},{"os":"ubuntu-latest","php":"8.5","laravel":"13.*","testbench":"^11.0","filament_package":"filament/filament","filament":"^5.8.1","dependencies":"latest"}]}
 
   skills:
     name: Package standard skill distribution
@@ -39,7 +39,7 @@ jobs:
             composer-skill-
 
       - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: '8.4'
           coverage: none
