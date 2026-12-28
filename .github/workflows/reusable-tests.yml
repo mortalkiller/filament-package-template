@@ -40,7 +40,7 @@ jobs:
 
       - name: Set up PHP for isolated development tooling
         if: ${{ matrix.omit_pint == true }}
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: '8.4'
           coverage: none
@@ -59,7 +59,7 @@ jobs:
           printf 'PACKAGE_TEMPLATE_PINT_PATH=%s\n' "$tool_dir/vendor/bin/pint" >> "$GITHUB_ENV"
 
       - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: ${{ matrix.php }}
           extensions: intl, mbstring, pdo_sqlite, dom, fileinfo, curl, zip
